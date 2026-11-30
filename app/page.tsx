@@ -7,6 +7,7 @@ export default function Home() {
         Click me
       </button>
       <p className="text-sm text-gray-500">Made by AP</p>
+      <p className="text-sm text-gray-500">Enjoy using my app, Thanks!</p>
     </main>
   );
 }
