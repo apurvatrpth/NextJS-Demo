@@ -1,6 +1,8 @@
 "use client";
+import { useState } from "react";
 
 export default function Home() {
+  const [count, setCount] = useState(0);
   function handleClick() {
     alert("Button clicked!");
   }
@@ -17,9 +19,34 @@ export default function Home() {
       </button>
       <button
         onClick={() => alert("Bye AP")}
-        className="bg-blue-600 text-white px-4 py-2 rounded cursor-pointer hover:bg-blue-700"
+        className="ml-2 bg-blue-600 text-white px-4 py-2 rounded cursor-pointer hover:bg-blue-700"
       >
         Say bye
+      </button>
+      <button
+        className="ml-2 bg-blue-600 text-white px-4 py-2 rounded cursor-pointer hover:bg-blue-700"
+        onClick={() => {
+          setCount(count + 1);
+          console.log("count: ", count);
+        }}
+      >
+        Inc counter by one: {count}
+      </button>
+      <button
+        className="ml-2 bg-blue-600 text-white px-4 py-2 rounded cursor-pointer hover:bg-blue-700"
+        onClick={() => {
+          setCount(count - 1);
+        }}
+      >
+        Dec counter by one: {count}
+      </button>
+      <button
+        className="ml-2 bg-blue-600 text-white px-4 py-2 rounded cursor-pointer hover:bg-blue-700"
+        onClick={() => {
+          setCount(0);
+        }}
+      >
+        Reset Counter
       </button>
       <p className="text-sm text-gray-500">Made by AP</p>
       <p className="text-sm text-gray-500">Enjoy using my app, Thanks!</p>
