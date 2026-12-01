@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Learning Project
+
+A practice project I built step by step to learn Next.js, React, and TypeScript, coming from a Java backend background. Each page covers one topic.
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies and start the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser. The home page has links to every lesson.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route | Topic | What it covers |
+|---|---|---|
+| `/` | Home | Menu with links to each lesson |
+| `/basics` | Basics | Components, JSX, Tailwind styling, click handlers, `useState`, text inputs |
+| `/lists` | Lists | Showing arrays with `.map`, keys, adding and deleting items |
+| `/objects` | Objects | Tasks as typed objects, ids, add, delete, and toggle done with a checkbox |
+| `/form` | Forms | Submitting with Enter, `preventDefault`, validation and error messages |
+| `/filters` | Filters | Empty states, filter buttons, search, derived values |
+| `/fetching` | Fetching | Loading data from a public API with `useEffect` and `fetch`, loading and error states |
 
-## Learn More
+## Key Concepts
 
-To learn more about Next.js, take a look at the following resources:
+- **`"use client"`** at the top of any page with state or event handlers
+- **State** with `useState`, never modified directly
+- **List updates** always create a new array:
+  - Add: `[...tasks, newTask]`
+  - Delete: `tasks.filter(...)`
+  - Update: `tasks.map(...)` with `{ ...task, field: value }`
+- **Controlled inputs** using `value` / `checked` with `onChange`
+- **Derived values** calculated from state instead of stored separately
+- **Fetching** with `useEffect`, always checking `res.ok`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [Next.js](https://nextjs.org) (App Router)
+- React
+- TypeScript
+- Tailwind CSS
 
-## Deploy on Vercel
+## API Used
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The `/fetching` page uses [JSONPlaceholder](https://jsonplaceholder.typicode.com), a free fake API for testing.
