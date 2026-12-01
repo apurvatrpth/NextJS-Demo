@@ -33,19 +33,38 @@ export default function Objects() {
     setTasks(tasks.filter((task) => task.id !== idx));
   }
 
+  function toggleTask(id: number) {
+    setTasks(
+      tasks.map((task) =>
+        task.id === id ? { ...task, done: !task.done } : task,
+      ),
+    );
+  }
+
   return (
     <main className="p-8">
       <h1>My tasks: </h1>
       <ul>
         {tasks.map((task) => (
           <li key={task.id} className="border p-2 mb-2 rounded">
-            {task.id}. {task.title}
+            {task.id}. {task.title} - Done: {String(task.done)}
             <button
-              className="text-red-600 cursor-pointer"
+              className="ml-4 text-red-600 cursor-pointer"
               onClick={() => deleteTask(task.id)}
             >
               X
             </button>
+            <label>
+              <input
+                type="checkbox"
+                checked={task.done}
+                onChange={() => toggleTask(task.id)}
+                className="ml-4 text-red-600 cursor-pointer"
+              />
+              <span className={task.done ? "line-through text-gray-400" : ""}>
+                {task.title}
+              </span>
+            </label>
           </li>
         ))}
       </ul>
