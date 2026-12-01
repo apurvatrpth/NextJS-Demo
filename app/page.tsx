@@ -20,6 +20,11 @@ export default function Home() {
             objects
           </Link>
         </li>
+        <li>
+          <Link href="/forms" className="text-blue-600 underline">
+            forms
+          </Link>
+        </li>
       </ul>
     </main>
   );
