@@ -21,6 +21,7 @@ export default function Forms() {
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
   const [filter, setFilter] = useState<"all" | "done" | "pending">("all");
+  const [search, setSearch] = useState("");
 
   function addTask() {
     if (input.trim() === "") {
@@ -46,11 +47,13 @@ export default function Forms() {
       ),
     );
   }
-  const visibleTasks = tasks.filter((task) => {
-    if (filter === "done") return task.done;
-    if (filter === "pending") return !task.done;
-    return true;
-  });
+  const visibleTasks = tasks
+    .filter((task) => {
+      if (filter === "done") return task.done;
+      if (filter === "pending") return !task.done;
+      return true;
+    })
+    .filter((task) => task.title.toLowerCase().includes(search.toLowerCase()));
 
   return (
     <main className="p-8">
@@ -64,14 +67,22 @@ export default function Forms() {
           Filter {f}
         </button>
       ))}
+      <input
+        value={search}
+        className="ml-2 border p-2 rounded"
+        placeholder="Search for tasks"
+        onChange={(e) => {
+          setSearch(e.target.value);
+        }}
+      ></input>
       {tasks.length === 0 ? (
         <p>No Tasks to show yet!</p>
       ) : visibleTasks.length === 0 ? (
-        <p>No tasks match this filter!</p>
+        <p>No matching tasks!</p>
       ) : (
         <ul>
           {visibleTasks.map((task) => (
-            <li key={task.id} className="border p-2 mb-2 rounded">
+            <li key={task.id} className="mt-4 border p-2 mb-2 rounded">
               {task.id}. {task.title}
               <button
                 className="ml-4 text-red-600 cursor-pointer"
