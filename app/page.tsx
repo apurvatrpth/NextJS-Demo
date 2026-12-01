@@ -25,6 +25,11 @@ export default function Home() {
             forms
           </Link>
         </li>
+        <li>
+          <Link href="/fetching" className="text-blue-600 underline">
+            fetching
+          </Link>
+        </li>
       </ul>
     </main>
   );
