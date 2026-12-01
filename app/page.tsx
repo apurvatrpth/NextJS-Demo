@@ -15,6 +15,11 @@ export default function Home() {
             lists
           </Link>
         </li>
+        <li>
+          <Link href="/objects" className="text-blue-600 underline">
+            objects
+          </Link>
+        </li>
       </ul>
     </main>
   );
