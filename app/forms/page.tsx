@@ -20,6 +20,7 @@ export default function Forms() {
 
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
+  const [filter, setFilter] = useState<"all" | "done" | "pending">("all");
 
   function addTask() {
     if (input.trim() === "") {
@@ -45,34 +46,54 @@ export default function Forms() {
       ),
     );
   }
+  const visibleTasks = tasks.filter((task) => {
+    if (filter === "done") return task.done;
+    if (filter === "pending") return !task.done;
+    return true;
+  });
 
   return (
     <main className="p-8">
       <h1>My tasks: </h1>
-      <ul>
-        {tasks.map((task) => (
-          <li key={task.id} className="border p-2 mb-2 rounded">
-            {task.id}. {task.title}
-            <button
-              className="ml-4 text-red-600 cursor-pointer"
-              onClick={() => deleteTask(task.id)}
-            >
-              X
-            </button>
-            <label>
-              <input
-                type="checkbox"
-                checked={task.done}
-                onChange={() => toggleTask(task.id)}
-                className="ml-4 mr-2 cursor-pointer"
-              />
-              <span className={task.done ? "line-through text-gray-400" : ""}>
-                {task.title}
-              </span>
-            </label>
-          </li>
-        ))}
-      </ul>
+      {(["all", "done", "pending"] as const).map((f) => (
+        <button
+          key={f}
+          className={`${buttonColor} ${filter === f ? "ring-2 ring-blue-300" : ""}`}
+          onClick={() => setFilter(f)}
+        >
+          Filter {f}
+        </button>
+      ))}
+      {tasks.length === 0 ? (
+        <p>No Tasks to show yet!</p>
+      ) : visibleTasks.length === 0 ? (
+        <p>No tasks match this filter!</p>
+      ) : (
+        <ul>
+          {visibleTasks.map((task) => (
+            <li key={task.id} className="border p-2 mb-2 rounded">
+              {task.id}. {task.title}
+              <button
+                className="ml-4 text-red-600 cursor-pointer"
+                onClick={() => deleteTask(task.id)}
+              >
+                X
+              </button>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={task.done}
+                  onChange={() => toggleTask(task.id)}
+                  className="ml-4 mr-2 cursor-pointer"
+                />
+                <span className={task.done ? "line-through text-gray-400" : ""}>
+                  {task.title}
+                </span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      )}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -96,3 +117,11 @@ export default function Forms() {
     </main>
   );
 }
+
+// Quick rule: if you need to pass a value, wrap it in () =>.
+
+// onClick={addTask}: no value needed, so pass the function directly.
+// onClick={() => setFilter("all")}: a value is needed, so wrap it.
+
+// Inside JSX tags (between <ul> and </ul>, for example), use { } to run JavaScript.
+// Inside a ternary or other JavaScript code, you don't need extra { }. Write the next ternary directly.
